@@ -1,0 +1,12 @@
+{% extends 'tareas/base.html' %}
+{% block content %}
+    <div class="alert alert-danger shadow">
+        <h3>¿Estás seguro de eliminar esta tarea?</h3>
+        <p><strong>Tarea:</strong> {{ tarea.titulo }}</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar permanentemente</button>
+            <a href="{% url 'lista_tareas' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+{% endblock %}
